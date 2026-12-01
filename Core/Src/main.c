@@ -56,7 +56,7 @@ uint8_t overSized = 0;
 
 #define HIDE_FF 0 // Hide 0xff values (set to 2 to make them blue)
 #define DISPLAYSIZE 16 // Amount of data to display by default
-#define STORESIZE 3 * 16 // Amount of data to store
+#define STORESIZE 16 * 16 // Amount of data to store
 uint8_t miso[STORESIZE]; // Safety margin for memory allocation
 uint8_t mosi[STORESIZE];
 volatile uint16_t displayPosition = 0;
@@ -431,6 +431,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(NSS_GPIO_Port, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI9_5_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
 
 /* USER CODE BEGIN MX_GPIO_Init_2 */
 /* USER CODE END MX_GPIO_Init_2 */
