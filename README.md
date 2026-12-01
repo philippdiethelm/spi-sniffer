@@ -1,11 +1,12 @@
 # SPI sniffer project
-- **Board:** [NUCLEO-L432KC](https://www.st.com/content/st_com/en/products/evaluation-tools/product-evaluation-tools/mcu-eval-tools/stm32-mcu-eval-tools/stm32-mcu-nucleo/nucleo-l432kc.html), but should work on any STM32L4 board (and any STM32 with slight modifications)
+- **Board:** [NUCLEO-L432KB](https://www.st.com/en/evaluation-tools/nucleo-l412kb.html), but should work on any STM32L4 board (and any STM32 with slight modifications)
 - **Pins used:**
   - **PB4** (D12): SPI MISO
   - **PB5** (D11): SPI MOSI
   - **PB6** (D5): SPI CLK
   - **PB7** (D4): SPI NSS
-- **Serial baud rate**: 2 000 000 bits/s
+- **Serial baud rate**: 115 200 bits/s
+- Board has integrated Virtual COM port (USB)
   
 ## Project Purpose
 This project is built to connect to an SPI network and process any data sent through it in a transparent way.
@@ -39,3 +40,5 @@ that supports a baud rate of 2 Mbits/sec.
 ## Screenshot
 [![SPI Sniffer serial output screenshot](screenshot.png)](https://github.com/kongr45gpen/spi-sniffer/raw/master/screenshot.png)
 
+## Schematic
+[![Project Schematic](schematic.png)](schematic.png)
